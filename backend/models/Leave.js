@@ -1,0 +1,2 @@
+import mongoose from 'mongoose'
+export default mongoose.model('Leave', new mongoose.Schema({ employee: { type: mongoose.Schema.Types.ObjectId, ref: 'Employee', required: true }, leaveType: { type: String, enum: ['annual', 'sick', 'personal', 'other'], required: true }, startDate: { type: Date, required: true }, endDate: { type: Date, required: true }, reason: { type: String, required: true, trim: true }, status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' } }, { timestamps: true }))

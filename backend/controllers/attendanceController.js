@@ -1,0 +1,4 @@
+import Attendance from '../models/Attendance.js'
+import Employee from '../models/Employee.js'
+export async function listAttendance(req, res) { const filter = req.user.role === 'admin' ? {} : { employee: (await Employee.findOne({ user: req.user._id }))?._id || null }; res.json(await Attendance.find(filter).populate('employee', 'fullName email').sort({ date: -1 })) }
+export async function markAttendance(req, res) { const { employee, date, status } = req.body; if (!employee || !date || !['present', 'absent'].includes(status)) return res.status(400).json({ message: 'Employee, date and valid status are required' }); const record = await Attendance.findOneAndUpdate({ employee, date: new Date(date) }, { employee, date: new Date(date), status }, { upsert: true, new: true, runValidators: true }).populate('employee', 'fullName email'); res.status(201).json(record) }
