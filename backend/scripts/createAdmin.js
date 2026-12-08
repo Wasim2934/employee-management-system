@@ -9,7 +9,7 @@ if (!fullName || !email || !password || password.length < 8) {
 }
 try {
   await mongoose.connect(process.env.MONGODB_URI)
-  if (await User.exists({ role: 'admin' })) throw new Error('An administrator already exists. Ask an admin to create another account.')
+  if (await User.exists({ role: 'admin' })) throw new Error('An admin already exists. Ask an admin to create another account.')
   const user = await User.create({ fullName, email, password, role: 'admin' })
   console.log(`Administrator created: ${user.email}`)
 } catch (error) {

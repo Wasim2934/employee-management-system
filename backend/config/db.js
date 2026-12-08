@@ -1,6 +1,13 @@
 import mongoose from 'mongoose'
 
-export default async function connectDB() {
-  await mongoose.connect(process.env.MONGODB_URI)
-  console.log(`MongoDB connected: ${mongoose.connection.host}`)
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB connected successfully.");
+  } catch (error) {
+    console.log("Error while connecting DB:", error);
+    process.exit(1);
+  }
 }
+
+export default connectDB
